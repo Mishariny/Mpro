@@ -1,0 +1,264 @@
+/* ===== Mpro — стили сайта (mobile-first) ===== */
+
+:root {
+  --c-bg: #faf7f2;
+  --c-bg-alt: #f1ebe1;
+  --c-text: #1f2a24;
+  --c-muted: #5d665f;
+  --c-accent: #2f4a3c;
+  --c-accent-hover: #243a2f;
+  --c-gold: #a8916f;
+  --c-line: #e2d9cb;
+  --c-error: #b3261e;
+  --c-white: #fff;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(31, 42, 36, 0.08);
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-head: Georgia, 'Times New Roman', serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font: 16px/1.6 var(--font);
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+}
+body.no-scroll { overflow: hidden; }
+
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+a { color: var(--c-accent); }
+
+.container { width: min(1140px, 100% - 2.5rem); margin-inline: auto; }
+
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--c-accent); color: #fff; padding: .5rem 1rem; z-index: 100; }
+.skip-link:focus { left: 1rem; }
+
+:focus-visible { outline: 3px solid var(--c-gold); outline-offset: 2px; }
+
+/* ----- Кнопки ----- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 48px; padding: .75em 1.5em;
+  font: 600 1rem/1.2 var(--font);
+  color: var(--c-white); background: var(--c-accent);
+  border: 2px solid var(--c-accent); border-radius: 999px;
+  cursor: pointer; text-decoration: none;
+  transition: background .2s, color .2s, transform .1s;
+}
+.btn:hover { background: var(--c-accent-hover); border-color: var(--c-accent-hover); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .6; cursor: progress; }
+.btn-large { min-height: 56px; padding-inline: 2em; font-size: 1.05rem; }
+.btn-small { min-height: 40px; padding: .5em 1.1em; font-size: .9rem; }
+.btn-ghost { background: transparent; color: var(--c-accent); }
+.btn-ghost:hover { background: var(--c-accent); color: var(--c-white); }
+.btn-light { background: var(--c-white); color: var(--c-accent); border-color: var(--c-white); }
+.btn-light:hover { background: var(--c-bg-alt); border-color: var(--c-bg-alt); }
+
+/* ----- Шапка ----- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(250, 247, 242, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--c-line);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+.logo { font: 700 1.6rem/1 var(--font-head); color: var(--c-text); text-decoration: none; letter-spacing: .02em; }
+.logo span { color: var(--c-gold); }
+.logo-light { color: var(--c-white); }
+.nav { display: none; gap: 1.75rem; }
+.nav a { color: var(--c-text); text-decoration: none; font-weight: 500; }
+.nav a:hover { color: var(--c-gold); }
+@media (min-width: 860px) { .nav { display: flex; } }
+
+/* ----- Главный экран ----- */
+.hero { padding: 3rem 0 4rem; }
+.hero-inner { display: grid; gap: 2.5rem; align-items: center; }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 600; color: var(--c-gold); }
+.lead { font-size: 1.15rem; color: var(--c-muted); max-width: 36em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.75rem 0 1.25rem; }
+.hero-actions .btn { flex: 1 1 220px; }
+.hero-points { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; list-style: none; padding: 0; margin: 0; color: var(--c-muted); font-size: .95rem; }
+.hero-points li::before { content: '✓ '; color: var(--c-accent); font-weight: 700; }
+.hero-visual { position: relative; max-width: 480px; margin-inline: auto; width: 100%; }
+.hero-svg { width: 100%; height: auto; display: block; }
+.hero-badge {
+  position: absolute; left: -.5rem; bottom: -1rem;
+  background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: .9rem 1.1rem; max-width: 240px;
+}
+.hero-badge strong { display: block; font-family: var(--font-head); font-size: 1.2rem; }
+.hero-badge span { font-size: .85rem; color: var(--c-muted); }
+@media (min-width: 900px) {
+  .hero { padding: 5rem 0 6rem; }
+  .hero-inner { grid-template-columns: 1.15fr 1fr; gap: 4rem; }
+  .hero-actions .btn { flex: 0 0 auto; }
+}
+
+/* ----- Секции ----- */
+.section { padding: 4rem 0; }
+.section-alt { background: var(--c-bg-alt); }
+.section-title { text-align: center; }
+.section-sub { text-align: center; color: var(--c-muted); max-width: 40em; margin: 0 auto 2.5rem; }
+.section-title + .cards { margin-top: 2.5rem; }
+
+.cards { display: grid; gap: 1.25rem; }
+@media (min-width: 760px) { .cards-3 { grid-template-columns: repeat(3, 1fr); } }
+.card {
+  background: var(--c-white); border: 1px solid var(--c-line); border-radius: var(--radius);
+  padding: 1.75rem; box-shadow: var(--shadow);
+}
+.card p { color: var(--c-muted); margin: 0; }
+.card-icon {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 12px; background: var(--c-bg-alt); color: var(--c-accent);
+  font-size: 1.4rem; margin-bottom: 1rem;
+}
+.tag {
+  display: inline-block; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--c-gold); margin-bottom: .75rem;
+}
+.service-card-accent { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-white); }
+.service-card-accent p { color: rgba(255, 255, 255, .85); }
+.service-card-accent .tag { color: #e3cfa9; }
+
+/* ----- Шаги работы ----- */
+.steps { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1.25rem; counter-reset: step; }
+.steps li {
+  counter-increment: step; position: relative;
+  padding: 1.5rem 1.5rem 1.5rem 4.5rem;
+  background: var(--c-white); border: 1px solid var(--c-line); border-radius: var(--radius);
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute; left: 1.25rem; top: 1.4rem;
+  width: 2.25rem; height: 2.25rem; display: grid; place-items: center;
+  border-radius: 50%; background: var(--c-accent); color: var(--c-white);
+  font: 700 1rem/1 var(--font);
+}
+.steps p { color: var(--c-muted); margin: 0; }
+@media (min-width: 900px) {
+  .steps { grid-template-columns: repeat(4, 1fr); }
+  .steps li { padding: 4.25rem 1.5rem 1.5rem; }
+  .steps li::before { left: 1.5rem; }
+}
+
+/* ----- Призыв к действию ----- */
+.cta { background: var(--c-accent); color: var(--c-white); }
+.cta p { color: rgba(255, 255, 255, .85); margin: 0; }
+.cta-inner { display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 760px) { .cta-inner { grid-template-columns: 1fr auto; gap: 3rem; } }
+
+/* ----- Подвал ----- */
+.site-footer { background: #17201b; color: rgba(255, 255, 255, .75); padding: 2.5rem 0; font-size: .95rem; }
+.site-footer a { color: rgba(255, 255, 255, .9); }
+.footer-inner { display: grid; gap: 1rem; }
+.footer-inner p { margin: .5rem 0 0; }
+@media (min-width: 760px) { .footer-inner { grid-template-columns: 1fr auto; align-items: end; } }
+
+/* ===== Квиз ===== */
+.quiz {
+  width: min(640px, 100%); max-height: 100dvh; margin: auto;
+  padding: 0; border: 0; border-radius: 0;
+  background: var(--c-white); color: var(--c-text);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+}
+.quiz::backdrop { background: rgba(23, 32, 27, .6); }
+.quiz[open] { display: block; }
+@media (min-width: 680px) { .quiz { border-radius: 20px; max-height: 92vh; } }
+@media (max-width: 679px) { .quiz { height: 100dvh; max-width: 100%; } }
+
+.quiz-form { padding: 1.25rem 1.25rem 1.5rem; display: flex; flex-direction: column; min-height: 100%; }
+@media (min-width: 680px) { .quiz-form { padding: 1.75rem 2rem 2rem; } }
+
+.quiz-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
+.quiz-title { font: 600 1.35rem/1.2 var(--font-head); margin: 0; }
+.quiz-close {
+  width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: var(--c-bg-alt); color: var(--c-text); font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.quiz-close:hover { background: var(--c-line); }
+
+.quiz-progress { height: 6px; background: var(--c-bg-alt); border-radius: 999px; overflow: hidden; }
+.quiz-progress-bar { display: block; height: 100%; width: 25%; background: var(--c-gold); transition: width .3s; }
+.quiz-counter { font-size: .85rem; color: var(--c-muted); margin: .5rem 0 1rem; }
+
+.quiz-step { border: 0; padding: 0; margin: 0; min-width: 0; }
+.quiz-step legend { font: 600 1.3rem/1.3 var(--font-head); padding: 0; margin-bottom: .25rem; }
+.hint { color: var(--c-muted); font-size: .9rem; margin-bottom: 1rem; }
+.field-label { font-weight: 600; margin: 1.25rem 0 .5rem; }
+.quiz-step legend + .field-label { margin-top: .75rem; }
+
+.choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.choices-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.choices-col { flex-direction: column; margin-top: 1rem; }
+.choice { position: relative; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice > span {
+  display: flex; align-items: center; min-height: 48px; height: 100%;
+  padding: .6rem 1rem; border: 2px solid var(--c-line); border-radius: 12px;
+  background: var(--c-white); transition: border-color .15s, background .15s;
+  font-weight: 500;
+}
+.choice-wide > span { flex-direction: column; align-items: flex-start; justify-content: center; }
+.choice small { color: var(--c-muted); font-weight: 400; font-size: .85rem; }
+.choice:hover > span { border-color: var(--c-gold); }
+.choice input:checked + span { border-color: var(--c-accent); background: #eef3ef; }
+.choice input:focus-visible + span { outline: 3px solid var(--c-gold); outline-offset: 2px; }
+.choice input[aria-invalid] + span { border-color: var(--c-error); }
+
+.field { margin-top: 1rem; }
+.field label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.optional { font-weight: 400; color: var(--c-muted); font-size: .9em; }
+.field input, .field textarea, .field select {
+  width: 100%; min-height: 48px; padding: .7rem .9rem;
+  font: 16px/1.4 var(--font); color: var(--c-text);
+  border: 2px solid var(--c-line); border-radius: 12px; background: var(--c-white);
+}
+.field textarea { resize: vertical; }
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--c-accent); outline: none; }
+.field [aria-invalid] { border-color: var(--c-error); }
+.field-row { display: grid; gap: 0 1rem; }
+@media (min-width: 560px) { .field-row { grid-template-columns: 1fr 1fr; } }
+
+.consent { display: flex; gap: .6rem; align-items: flex-start; margin-top: 1.25rem; font-size: .9rem; color: var(--c-muted); cursor: pointer; }
+.consent input { width: 20px; height: 20px; margin: .15rem 0 0; flex: none; accent-color: var(--c-accent); }
+
+.error { color: var(--c-error); font-size: .875rem; margin: .35rem 0 0; min-height: 0; }
+.error:empty { display: none; }
+.form-message { color: var(--c-error); font-weight: 600; margin: 1rem 0 0; }
+.form-message:empty { display: none; }
+
+.quiz-nav { display: flex; gap: .75rem; justify-content: space-between; margin-top: auto; padding-top: 1.5rem; }
+.quiz-nav [data-next], .quiz-nav [data-submit] { margin-left: auto; flex: 1 1 auto; max-width: 280px; }
+
+.quiz-done { text-align: center; padding: 2rem 0 1rem; outline: none; }
+.done-icon {
+  width: 72px; height: 72px; margin: 0 auto 1rem; display: grid; place-items: center;
+  border-radius: 50%; background: #eef3ef; color: var(--c-accent); font-size: 2rem; font-weight: 700;
+}
+.quiz-done-title { font: 600 1.5rem/1.2 var(--font-head); }
+.quiz-done p { color: var(--c-muted); }
+.quiz-done .quiz-done-title { color: var(--c-text); }
+.done-id { font-size: .9rem; }
+
+/* Ловушка для ботов: скрыта от людей и экранных дикторов */
+.hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ----- Простые страницы (политика, 404) ----- */
+.page { padding: 3rem 0 4rem; max-width: 760px; }
+.page h2 { font-size: 1.35rem; margin-top: 2rem; }

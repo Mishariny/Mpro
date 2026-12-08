@@ -1,0 +1,12 @@
+# Секреты — никогда не коммитить
+.env
+.env.*
+!.env.example
+
+# Локальные заявки при разработке
+leads.local.jsonl
+
+node_modules/
+.vercel/
+.DS_Store
+Thumbs.db

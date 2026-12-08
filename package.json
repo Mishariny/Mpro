@@ -1,0 +1,14 @@
+{
+  "name": "mpro-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт студии Mpro: лендинг и квиз заявки с отправкой в Telegram",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  }
+}
